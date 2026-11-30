@@ -18,7 +18,7 @@ Interface com identidade visual inspirada em terminais, animações em canvas, a
 
 ## Executar localmente
 
-Requer Node.js 22.12 ou superior e npm.
+Requer Node.js 24 ou superior e npm.
 
 ```bash
 git clone https://github.com/felipetassi97-gif/portfolioTech.git
@@ -56,7 +56,7 @@ Os projetos e suas descrições PT/EN ficam em `src/components/portfolio/project
 
 ## Build e hospedagem
 
-A configuração atual utiliza TanStack Start com entrada de servidor em `src/server.ts` e integração Cloudflare definida em `vite.config.ts` e `wrangler.jsonc`. A publicação exige configuração compatível com esse runtime; o build não deve ser tratado automaticamente como um site estático.
+O projeto usa TanStack Start com Nitro para publicar as rotas SSR como Vercel Functions. O framework preset `tanstack-start` está definido em `vercel.json`; o build de produção é executado com `npm run build`.
 
 ## Contribuições e uso
 
