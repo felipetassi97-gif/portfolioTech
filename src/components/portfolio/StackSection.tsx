@@ -12,28 +12,68 @@ type Group = {
 
 const groups: Group[] = [
   {
-    titlePt: "Backend",
-    titleEn: "Backend",
-    itemsPt: ["FastAPI / Python", "PostgreSQL", "Supabase", "APIs REST"],
-    itemsEn: ["FastAPI / Python", "PostgreSQL", "Supabase", "REST APIs"],
+    titlePt: "IA aplicada & LLMs",
+    titleEn: "Applied AI & LLMs",
+    itemsPt: [
+      "Integração e avaliação de LLMs",
+      "Extração estruturada e guardrails",
+      "Benchmarking e datasets",
+      "Agentes e automação",
+    ],
+    itemsEn: [
+      "LLM integration and evaluation",
+      "Structured extraction and guardrails",
+      "Benchmarking and datasets",
+      "Agents and automation",
+    ],
   },
   {
-    titlePt: "Frontend",
-    titleEn: "Frontend",
-    itemsPt: ["Next.js / React", "Tailwind CSS", "Vanilla JS", "Design Systems"],
-    itemsEn: ["Next.js / React", "Tailwind CSS", "Vanilla JS", "Design Systems"],
+    titlePt: "Backend & engenharia",
+    titleEn: "Backend & engineering",
+    itemsPt: [
+      "Python / FastAPI",
+      "Node.js / TypeScript / NestJS",
+      "PostgreSQL / Prisma ORM",
+      "APIs REST / testes E2E",
+    ],
+    itemsEn: [
+      "Python / FastAPI",
+      "Node.js / TypeScript / NestJS",
+      "PostgreSQL / Prisma ORM",
+      "REST APIs / E2E testing",
+    ],
   },
   {
-    titlePt: "Infra & Dados",
-    titleEn: "Infra & Data",
-    itemsPt: ["Realtime / Triggers", "RPC atômico", "Storage & EXIF", "Backup local"],
-    itemsEn: ["Realtime / Triggers", "Atomic RPC", "Storage & EXIF", "Local backup"],
+    titlePt: "Frontend & Full Stack",
+    titleEn: "Frontend & Full Stack",
+    itemsPt: [
+      "React / Next.js",
+      "JavaScript / TypeScript",
+      "HTML / CSS / Tailwind",
+      "Integração frontend/backend",
+    ],
+    itemsEn: [
+      "React / Next.js",
+      "JavaScript / TypeScript",
+      "HTML / CSS / Tailwind",
+      "Frontend/backend integration",
+    ],
   },
   {
-    titlePt: "IA & Automação",
-    titleEn: "AI & Automation",
-    itemsPt: ["LLMs integrados", "Agentes autônomos", "Análise preditiva", "Automação desktop"],
-    itemsEn: ["Integrated LLMs", "Autonomous agents", "Predictive analysis", "Desktop automation"],
+    titlePt: "Infraestrutura & DevOps",
+    titleEn: "Infrastructure & DevOps",
+    itemsPt: [
+      "Docker / Linux / Git",
+      "CI/CD e deployment",
+      "Bancos de dados gerenciados",
+      "Integração de serviços",
+    ],
+    itemsEn: [
+      "Docker / Linux / Git",
+      "CI/CD and deployment",
+      "Managed databases",
+      "Service integration",
+    ],
   },
 ];
 
@@ -49,7 +89,10 @@ export function StackSection() {
               <span className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-teal">
                 // 03 — <Text pt="Perfil" en="Profile" />
               </span>
-              <h2 className="display-tight text-[var(--text)]" style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}>
+              <h2
+                className="display-tight text-[var(--text)]"
+                style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}
+              >
                 <Text pt="Técnico." en="Technical." />
                 <br />
                 <span className="text-muted-2">
@@ -58,8 +101,8 @@ export function StackSection() {
               </h2>
               <p className="max-w-lg text-[1rem] leading-relaxed text-muted-2">
                 <Text
-                  pt="Construo do banco de dados à interface — com foco em resolver o problema real, não só escrever código bonito. Cada decisão técnica tem uma razão de negócio por trás."
-                  en="I build from the database to the interface — focused on solving the real problem, not just writing pretty code. Every technical decision has a business reason behind it."
+                  pt="Minha experiência combina desenvolvimento de software, IA aplicada e operações comerciais. Trabalho da modelagem de dados e APIs às interfaces, integrações e avaliação de soluções de IA."
+                  en="My experience combines software engineering, applied AI, and business operations. I build from data modeling and APIs to interfaces, integrations, and AI evaluation."
                 />
               </p>
             </div>

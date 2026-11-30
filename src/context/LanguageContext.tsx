@@ -10,18 +10,22 @@ type LanguageContextType = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("portfolio-lang");
-      if (saved === "pt" || saved === "en") return saved;
-      return navigator.language.startsWith("pt") ? "pt" : "en";
-    }
-    return "pt";
-  });
+  const [language, setLanguage] = useState<Language>("pt");
+  const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
+    const saved = localStorage.getItem("portfolio-lang");
+    setLanguage(
+      saved === "pt" || saved === "en" ? saved : navigator.language.startsWith("pt") ? "pt" : "en",
+    );
+    setInitialized(true);
+  }, []);
+
+  useEffect(() => {
+    if (!initialized) return;
     localStorage.setItem("portfolio-lang", language);
-  }, [language]);
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+  }, [language, initialized]);
 
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === "pt" ? "en" : "pt"));

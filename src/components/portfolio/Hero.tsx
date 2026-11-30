@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { PerspectiveGrid } from "./PerspectiveGrid";
 import { Text } from "./DecryptText";
-import { useLanguage } from "@/context/LanguageContext";
 import { MatrixRain } from "./MatrixRain";
 
-export function Hero() {
+export function Hero({ onMatrixReady }: { onMatrixReady: () => void }) {
   const [showHint, setShowHint] = useState(true);
 
   useEffect(() => {
@@ -16,9 +15,12 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top" className="relative flex min-h-screen items-center overflow-hidden border-b border-[var(--border-default)]">
+    <section
+      id="top"
+      className="relative flex min-h-screen items-center overflow-hidden border-b border-[var(--border-default)]"
+    >
       <PerspectiveGrid />
-      <MatrixRain />
+      <MatrixRain onReady={onMatrixReady} />
 
       {/* radial glow */}
       <div
@@ -32,7 +34,8 @@ export function Hero() {
           <div className="flex animate-[fadeUp_700ms_cubic-bezier(0.16,1,0.3,1)_both] items-center gap-4">
             <span className="h-px w-8 bg-[var(--accent-teal)]" />
             <span className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-teal">
-              Full-stack Developer &amp; Builder
+              Software Engineer — Backend &amp; Applied AI ·{" "}
+              <Text pt="São Paulo, SP, Brasil" en="São Paulo, Brazil" />
             </span>
           </div>
 
@@ -40,10 +43,10 @@ export function Hero() {
             className="display-tight clip-reveal text-[var(--text)]"
             style={{ fontSize: "clamp(2.3rem, 9vw, 8rem)" }}
           >
-            <Text pt="Sistemas que" en="Systems that" />
+            <Text pt="Engenharia para" en="Engineering for" />
             <br />
             <span className="text-teal">
-              <Text pt="funcionam." en="work." />
+              <Text pt="problemas reais." en="real problems." />
             </span>
           </h1>
 
@@ -52,8 +55,8 @@ export function Hero() {
             style={{ animation: "fadeUp 700ms cubic-bezier(0.16,1,0.3,1) 600ms both" }}
           >
             <Text
-              pt="Construo plataformas completas — da arquitetura de banco de dados até a interface final. Foco em performance, segurança e lógica de negócio real."
-              en="I build complete platforms — from database architecture to the final interface. Focused on performance, security, and real business logic."
+              pt="Desenvolvo sistemas, APIs e soluções de inteligência artificial, conectando backend, dados, automação e necessidades de negócio."
+              en="I build software systems, APIs, and AI-powered applications, combining backend engineering, data, automation, and business needs."
             />
           </p>
 
@@ -66,7 +69,9 @@ export function Hero() {
               className="group inline-flex items-center justify-center gap-2 bg-[var(--accent-teal)] px-6 py-3 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-[var(--bg)] transition-transform duration-200 hover:-translate-y-0.5"
             >
               <Text pt="Ver projetos" en="View projects" />
-              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
             </a>
             <a
               href="#contato"
@@ -75,16 +80,6 @@ export function Hero() {
               <Text pt="Falar comigo" en="Get in touch" />
             </a>
           </div>
-        </div>
-
-        {/* stats — desktop only */}
-        <div
-          className="hidden flex-col gap-8 text-right md:flex"
-          style={{ animation: "fadeUp 700ms cubic-bezier(0.16,1,0.3,1) 1000ms both" }}
-        >
-          <Stat value="5+" label={useLanguage().language === "pt" ? "sistemas entregues" : "systems delivered"} />
-          <Stat value="∞" label={useLanguage().language === "pt" ? "problemas resolvidos" : "problems solved"} />
-          <Stat value="01" label={useLanguage().language === "pt" ? "dev focado" : "dedicated dev"} />
         </div>
       </div>
 
@@ -101,16 +96,5 @@ export function Hero() {
         }
       `}</style>
     </section>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="flex flex-col items-end gap-1">
-      <span className="font-mono text-[2.2rem] leading-none text-[var(--text)]">{value}</span>
-      <span className="font-mono text-[0.62rem] uppercase tracking-[0.25em] text-muted-1">
-        {label}
-      </span>
-    </div>
   );
 }

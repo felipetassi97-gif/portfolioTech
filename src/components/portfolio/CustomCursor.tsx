@@ -5,7 +5,7 @@ export function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (!window.matchMedia("(pointer: fine) and (min-width: 768px)").matches) return;
 
     let mx = window.innerWidth / 2;
     let my = window.innerHeight / 2;
@@ -17,9 +17,14 @@ export function CustomCursor() {
     const onMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
+      document.body.classList.add("custom-cursor-active");
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%) scale(${hovering ? 1.8 : 1})`;
       }
+    };
+
+    const onLeaveWindow = () => {
+      document.body.classList.remove("custom-cursor-active");
     };
 
     const tick = () => {
@@ -45,6 +50,7 @@ export function CustomCursor() {
     };
 
     window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseleave", onLeaveWindow);
     window.addEventListener("mouseover", onOver);
     window.addEventListener("mouseout", onOut);
     raf = requestAnimationFrame(tick);
@@ -52,6 +58,8 @@ export function CustomCursor() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseleave", onLeaveWindow);
+      document.body.classList.remove("custom-cursor-active");
       window.removeEventListener("mouseover", onOver);
       window.removeEventListener("mouseout", onOut);
     };

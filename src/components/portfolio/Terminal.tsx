@@ -3,13 +3,15 @@ import { Text } from "./DecryptText";
 
 type Line = { text: string; type: "commit" | "prompt" };
 
-const PROJECTS: Line[] = [
-  { text: "drwxr-x  pacto/          [WIP]   Next.js · Supabase · PIX", type: "commit" },
-  { text: "drwxr-x  pos-stjohns/    [DONE]  FastAPI · LLM · JSON DB", type: "commit" },
-  { text: "drwxr-x  verthien/       [DONE]  Web App · ACM Calc", type: "commit" },
-  { text: "drwxr-x  luminor-tars/   [R&D]   Python · Agents · LLM", type: "commit" },
-  { text: "drwxr-x  pdv-tatu/       [DONE]  PDV · Offline-first", type: "commit" },
-];
+import { projects } from "./projects.data";
+const PROJECTS: Line[] = projects.map((p) => ({
+  text: `drwxr-x  ${p.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 14)
+    .padEnd(16)}[${p.status === "rd" ? "R&D" : "DONE"}]  ${p.tags.slice(0, 2).join(" · ")}`,
+  type: "commit",
+}));
 
 export function Terminal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,6 +38,10 @@ export function Terminal() {
 
   useEffect(() => {
     if (!started) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTyped(PROJECTS.map((project) => project.text));
+      return;
+    }
     let cancelled = false;
     let lineIdx = 0;
     let charIdx = 0;
@@ -79,16 +85,60 @@ export function Terminal() {
       </div>
 
       <pre className="overflow-x-auto whitespace-pre p-5 font-mono text-[0.62rem] sm:text-[0.72rem] md:text-[0.78rem] leading-relaxed text-[var(--text)]">
-{`> `}<span className="text-muted-1">// <Text pt="perfil dev" en="dev profile" /></span>{`
-`}<span className="text-[var(--text)]">{`{`}</span>{`
-  `}<span className="text-amber">"<Text pt="nome" en="name" />"</span>{`: `}<span className="text-teal">{`"Felipe"`}</span>{`,
-  `}<span className="text-amber">"<Text pt="foco" en="focus" />"</span>{`: `}<span className="text-teal">"<Text pt="Full-Stack & Sistemas" en="Full-Stack & Systems" />"</span>{`,
-  `}<span className="text-amber">"<Text pt="abordagem" en="approach" />"</span>{`: `}<span className="text-teal">"<Text pt="negócio primeiro" en="business first" />"</span>{`,
-  `}<span className="text-amber">"<Text pt="projetos" en="projects" />"</span>{`: `}<span className="text-blue">5</span>{`,
-  `}<span className="text-amber">"status"</span>{`: `}<span className="text-teal">"<Text pt="disponível para projetos" en="available for projects" />"</span>{`
-`}<span className="text-[var(--text)]">{`}`}</span>{`
+        {`> `}
+        <span className="text-muted-1">
+          // <Text pt="perfil dev" en="dev profile" />
+        </span>
+        {`
+`}
+        <span className="text-[var(--text)]">{`{`}</span>
+        {`
+  `}
+        <span className="text-amber">
+          "<Text pt="nome" en="name" />"
+        </span>
+        {`: `}
+        <span className="text-teal">{`"Felipe"`}</span>
+        {`,
+  `}
+        <span className="text-amber">
+          "<Text pt="foco" en="focus" />"
+        </span>
+        {`: `}
+        <span className="text-teal">
+          "<Text pt="Backend, IA aplicada e Full Stack" en="Backend, Applied AI & Full Stack" />"
+        </span>
+        {`,
+  `}
+        <span className="text-amber">
+          "<Text pt="abordagem" en="approach" />"
+        </span>
+        {`: `}
+        <span className="text-teal">
+          "<Text pt="negócio primeiro" en="business first" />"
+        </span>
+        {`,
+  `}
+        <span className="text-amber">
+          "<Text pt="projetos" en="projects" />"
+        </span>
+        {`: `}
+        <span className="text-blue">{projects.length}</span>
+        {`,
+  `}
+        <span className="text-amber">"status"</span>
+        {`: `}
+        <span className="text-teal">
+          "<Text pt="disponível para projetos" en="available for projects" />"
+        </span>
+        {`
+`}
+        <span className="text-[var(--text)]">{`}`}</span>
+        {`
 
-`}<span className="text-teal">$</span>{` ls -la ./<Text pt="projetos" en="projects" />/
+`}
+        <span className="text-teal">$</span>
+        {` ls -la ./projects/
 `}
         {PROJECTS.map((c, i) => {
           const typedText = typed[i] ?? "";

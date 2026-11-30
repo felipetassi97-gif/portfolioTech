@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Project } from "./projects.data";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,7 +10,6 @@ type Props = {
 };
 
 export function ProjectCard({ project, reversed = false, delay = 0 }: Props) {
-  const [showVideo, setShowVideo] = useState(false);
   const { language } = useLanguage();
 
   const info = (
@@ -49,47 +47,28 @@ export function ProjectCard({ project, reversed = false, delay = 0 }: Props) {
         ))}
       </div>
 
-      <div className="mt-4">
-        <button
-          onClick={() => setShowVideo(!showVideo)}
-          className="flex items-center gap-2 border border-[var(--border-accent)] bg-transparent px-4 py-2 font-mono text-[0.7rem] uppercase tracking-widest text-teal transition-all hover:bg-[rgba(0,230,200,0.05)]"
+      {project.link && (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex min-h-11 w-fit items-center border border-[var(--border-accent)] px-4 py-2 font-mono text-xs uppercase tracking-widest text-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
         >
-          <span className={`h-1.5 w-1.5 rounded-full bg-[var(--accent-teal)] ${showVideo ? "" : "pulse-dot"}`} />
-          {showVideo ? (
-            <Text pt="Fechar Preview" en="Close Preview" />
-          ) : (
-            <Text pt="Ver Preview" en="View Preview" />
-          )}
-        </button>
-      </div>
-
-      {showVideo && (
-        <div className="mt-4 overflow-hidden rounded border border-[var(--border-default)] bg-[#050608]">
-          <div className="aspect-video w-full flex flex-col items-center justify-center gap-2 p-6 text-center">
-            <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-1">
-              <Text pt="// Vídeo de Preview" en="// Preview Video" />
-            </span>
-            <span className="font-mono text-[0.65rem] text-muted-2">
-              <Text pt="(O vídeo final será inserido aqui)" en="(The final video will be inserted here)" />
-            </span>
-            <video
-              className="hidden w-full"
-              controls
-              src=""
-              /* TODO: src={project.videoUrl} */
-            />
-          </div>
-        </div>
+          {language === "pt" ? project.linkLabelPt : project.linkLabelEn} ↗
+        </a>
       )}
     </div>
   );
 
   const features = (
-    <div className="flex flex-col gap-5 border-[var(--border-default)] p-8 md:gap-6 md:p-10 md:[border-left:1px_solid_var(--border-default)]">
-      <span className="font-mono text-[0.62rem] uppercase tracking-[0.3em] text-muted-1">
-        // features
-      </span>
-      <ul className="flex flex-col gap-5">
+    <details
+      open
+      className="border-[var(--border-default)] p-8 md:p-10 md:[border-left:1px_solid_var(--border-default)]"
+    >
+      <summary className="cursor-pointer font-mono text-xs uppercase tracking-widest text-teal">
+        <Text pt="Detalhes técnicos" en="Technical details" />
+      </summary>
+      <ul className="mt-6 flex flex-col gap-5">
         {project.features.map((f, idx) => (
           <li key={idx} className="flex gap-4">
             <span
@@ -110,7 +89,7 @@ export function ProjectCard({ project, reversed = false, delay = 0 }: Props) {
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 
   return (
@@ -140,7 +119,7 @@ export function ProjectCard({ project, reversed = false, delay = 0 }: Props) {
 
 function FeaturesNoBorder({ children }: { children: React.ReactNode }) {
   // strip the md:border-left from features when reversed
-  return <div className="[&>div]:md:border-l-0">{children}</div>;
+  return <div className="[&>details]:md:border-l-0">{children}</div>;
 }
 
 function StatusBadge({ status, label }: { status: Project["status"]; label: string }) {

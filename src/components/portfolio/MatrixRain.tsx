@@ -1,10 +1,19 @@
 import { useEffect, useRef } from "react";
 
-export function MatrixRain() {
+export function MatrixRain({ onReady }: { onReady?: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: -1000, y: -1000 });
+  const onReadyRef = useRef(onReady);
 
   useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onReadyRef.current?.();
+      return;
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -13,6 +22,7 @@ export function MatrixRain() {
     let raf = 0;
     let w = 0;
     let h = 0;
+    let readySignaled = false;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     // Matrix settings
@@ -23,39 +33,38 @@ export function MatrixRain() {
 
     // Columns data (will be populated dynamically when dimensions are known)
     let colsCount = 0;
-    let heads: number[] = [];
-    let speeds: number[] = [];
-    let trailLengths: number[] = [];
+    const heads: number[] = [];
+    const speeds: number[] = [];
+    const trailLengths: number[] = [];
 
-    // ResizeObserver tracks actual computed element dimensions reliably on mount and resize!
+    const resizeCanvas = (width: number, height: number) => {
+      w = width || canvas.clientWidth || 300;
+      h = height || canvas.clientHeight || 150;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const newColsCount = Math.ceil(w / fontSize);
+      if (newColsCount > colsCount) {
+        const diff = newColsCount - colsCount;
+        for (let i = 0; i < diff; i++) {
+          // Start each new stream within the visible canvas so the effect appears at once.
+          heads.push(Math.random() * (h / fontSize));
+          speeds.push(0.06 + Math.random() * 0.14);
+          trailLengths.push(6 + Math.floor(Math.random() * 12));
+        }
+      } else if (newColsCount < colsCount) {
+        heads.splice(newColsCount);
+        speeds.splice(newColsCount);
+        trailLengths.splice(newColsCount);
+      }
+      colsCount = newColsCount;
+    };
+
+    // ResizeObserver tracks actual computed element dimensions reliably on mount and resize.
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const width = entry.contentRect.width || canvas.clientWidth || 300;
-        const height = entry.contentRect.height || canvas.clientHeight || 150;
-
-        w = width;
-        h = height;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        // Populate/resize arrays dynamically
-        const newColsCount = Math.ceil(w / fontSize);
-        if (newColsCount !== colsCount) {
-          if (newColsCount > colsCount) {
-            const diff = newColsCount - colsCount;
-            for (let i = 0; i < diff; i++) {
-              heads.push(Math.random() * -100);
-              speeds.push(0.06 + Math.random() * 0.14); // Slow, subtle drop speed
-              trailLengths.push(6 + Math.floor(Math.random() * 12));
-            }
-          } else {
-            heads.splice(newColsCount);
-            speeds.splice(newColsCount);
-            trailLengths.splice(newColsCount);
-          }
-          colsCount = newColsCount;
-        }
+        resizeCanvas(entry.contentRect.width, entry.contentRect.height);
       }
     });
 
@@ -136,6 +145,11 @@ export function MatrixRain() {
           speeds[i] = 0.06 + Math.random() * 0.14;
           trailLengths[i] = 6 + Math.floor(Math.random() * 12);
         }
+      }
+
+      if (!readySignaled) {
+        readySignaled = true;
+        onReadyRef.current?.();
       }
 
       raf = requestAnimationFrame(draw);

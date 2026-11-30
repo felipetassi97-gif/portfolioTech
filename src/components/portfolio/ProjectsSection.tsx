@@ -16,13 +16,16 @@ export function ProjectsSection() {
               </span>
               <span className="h-px flex-1 bg-gradient-to-r from-[var(--accent-teal)] to-transparent" />
             </div>
-            <h2 className="display-tight text-[var(--text)]" style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}>
+            <h2
+              className="display-tight text-[var(--text)]"
+              style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}
+            >
               <Text pt="Projetos principais" en="Featured Projects" />
             </h2>
             <p className="max-w-2xl text-[1rem] leading-relaxed text-muted-2">
               <Text
-                pt="Cada projeto representa um problema real resolvido com engenharia pensada para escalar e durar."
-                en="Each project represents a real-world problem solved with engineering designed to scale and last."
+                pt="Sistemas e experimentos que conectam decisões técnicas a necessidades reais de negócio."
+                en="Systems and experiments connecting engineering decisions to real business needs."
               />
             </p>
           </div>

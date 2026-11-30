@@ -49,10 +49,10 @@ export function PerspectiveGrid() {
 
       // horizontal lines moving toward camera
       for (let j = 0; j < rows; j++) {
-        const t = ((j + (offset % 1)) / rows);
+        const t = (j + (offset % 1)) / rows;
         const eased = Math.pow(t, 2.2);
         const y = hy + (h - hy) * eased;
-        const alpha = 0.04 + 0.10 * eased;
+        const alpha = 0.04 + 0.1 * eased;
         ctx.strokeStyle = `rgba(0, 230, 200, ${alpha})`;
         ctx.beginPath();
         ctx.moveTo(0, y);
