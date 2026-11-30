@@ -1,48 +1,65 @@
-# Felipe | Desenvolvedor Full-Stack & Sistemas
+# Felipe Tassi — Portfólio
 
-Meu portfólio pessoal focado em engenharia de software pragmática, sistemas comerciais e produtos digitais. 
+Portfólio pessoal de engenharia de software, com foco em backend, desenvolvimento full stack, IA aplicada e automação. Reúne projetos, tecnologias, currículos e canais de contato em português e inglês.
 
-## 🛠️ Tecnologias Utilizadas
+[Visitar portfólio](https://portfolio-tech-nine.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/felipe-tassi-a72910102)
 
-Este projeto foi construído com foco em performance e design moderno utilizando:
-- **[React](https://reactjs.org/)** (com [Vite](https://vitejs.dev/))
-- **[TypeScript](https://www.typescriptlang.org/)**
-- **[Tailwind CSS](https://tailwindcss.com/)** (v4)
-- **[Radix UI](https://www.radix-ui.com/)** para componentes acessíveis
+## Sobre o projeto
 
-## 🚀 Como rodar localmente
+Interface com identidade visual inspirada em terminais, animações em canvas, apresentação dos projetos e alternância entre PT/EN. O código está disponível para consulta e estudo da implementação.
 
-Certifique-se de ter o [Node.js](https://nodejs.org/) instalado na sua máquina.
+## Tecnologias
 
-1. Clone o repositório (após subir para o GitHub):
-   ```bash
-   git clone https://github.com/SEU-USUARIO/seu-repositorio.git
-   cd seu-repositorio
-   ```
+- React 19 e TypeScript.
+- TanStack Start e TanStack Router para aplicação e rotas.
+- Vite 7 e Tailwind CSS 4.
+- Componentes Radix UI e ícones Lucide.
+- Integração de build com Cloudflare por meio de `@lovable.dev/vite-tanstack-config`.
 
-2. Instale as dependências:
-   ```bash
-   npm install
-   ```
+## Executar localmente
 
-3. Inicie o servidor de desenvolvimento:
-   ```bash
-   npm run dev
-   ```
-
-4. Abra o seu navegador em `http://localhost:5173`.
-
-## 📦 Como fazer o Build
-
-Para gerar os arquivos otimizados para produção:
+Requer Node.js 22.12 ou superior e npm.
 
 ```bash
-npm run build
+git clone https://github.com/felipetassi97-gif/portfolioTech.git
+cd portfolioTech
+npm ci
+npm run dev
 ```
 
-## 🌐 Deploy
+Acesse o endereço informado pelo Vite no terminal.
 
-Este projeto pode ser hospedado em plataformas como **Vercel** ou **Cloudflare Pages**.
+## Comandos
 
-- **Na Vercel:** Importe o repositório, coloque o *Build command* como `npm run build` e o *Output directory* como `dist/client`.
-- **No Cloudflare Pages:** Importe o repositório e deixe o comando de build como `npm run build` (ele detectará automaticamente o resto).
+| Comando | Finalidade |
+| --- | --- |
+| `npm run dev` | Iniciar o servidor de desenvolvimento |
+| `npx tsc --noEmit` | Verificar os tipos |
+| `npm run lint` | Executar a análise estática |
+| `npm run build` | Gerar o build de produção |
+| `npm run preview` | Iniciar a prévia do build |
+| `npm run format` | Formatar os arquivos com Prettier |
+
+## Organização
+
+```text
+src/
+  components/portfolio/  Seções visuais e dados dos projetos
+  components/ui/         Componentes de interface
+  context/               Idioma e traduções compartilhadas
+  routes/                Página inicial e estrutura da aplicação
+  styles.css             Estilos globais
+public/                  Currículos, robots.txt e sitemap
+```
+
+Os projetos e suas descrições PT/EN ficam em `src/components/portfolio/projects.data.ts`. Os currículos estão em `public/felipe-tassi-cv-pt.pdf` e `public/felipe-tassi-cv-en.pdf`.
+
+## Build e hospedagem
+
+A configuração atual utiliza TanStack Start com entrada de servidor em `src/server.ts` e integração Cloudflare definida em `vite.config.ts` e `wrangler.jsonc`. A publicação exige configuração compatível com esse runtime; o build não deve ser tratado automaticamente como um site estático.
+
+## Contribuições e uso
+
+Sugestões e relatos de problemas podem ser enviados pelas issues do repositório. Antes de propor uma alteração, execute a verificação de tipos, o lint e o build.
+
+Este repositório não possui uma licença de código aberto definida. A disponibilidade pública do código não concede, por si só, permissão de redistribuição ou uso dos textos, identidade visual e materiais pessoais.
